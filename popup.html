@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px/1.35 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 12px; width: 340px; }
+      textarea { width:100%; resize:vertical; min-height:60px; }
+      button { margin-top: 8px; padding: 8px 10px; cursor:pointer; }
+      .row { display:flex; gap:8px; flex-wrap:wrap; }
+      .muted { opacity:0.75; }
+      .primary { background:#111; color:#fff; border:1px solid rgba(0,0,0,0.25); border-radius:10px; }
+      .secondary { background:#f3f3f3; border:1px solid rgba(0,0,0,0.15); border-radius:10px; }
+      .note { margin-top: 8px; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <strong>Alt Text Assistant</strong>
+    <div class="muted" id="meta"></div>
+
+    <div class="row">
+      <button class="primary" id="startPick">Pick an image</button>
+      <button class="secondary" id="openOptions">Options</button>
+    </div>
+    <div class="note muted">Also works via right-click on an image, or <code>Alt+Shift+A</code>.</div>
+
+    <div style="margin-top:10px;">
+      <div class="muted">Alt</div>
+      <textarea id="alt" readonly></textarea>
+      <div class="row">
+        <button class="secondary" id="copyAlt">Copy alt</button>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <div class="muted">Long description</div>
+      <textarea id="long" readonly></textarea>
+      <div class="row">
+        <button class="secondary" id="copyLong">Copy long</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

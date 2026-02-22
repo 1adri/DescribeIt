@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Alt Text Assistant — Options</title>
+    <style>
+      body { font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 20px; max-width: 760px; }
+      label { display:block; margin-top: 14px; font-weight: 600; }
+      input, select { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
+      .row { display:flex; gap:12px; }
+      .row > div { flex:1; }
+      button { margin-top: 16px; padding: 10px 14px; cursor:pointer; }
+      .hint { opacity: 0.75; margin-top: 6px; }
+      code { background:#f3f3f3; padding:2px 6px; border-radius:6px; }
+    </style>
+  </head>
+  <body>
+    <h2>Alt Text Assistant — Options</h2>
+
+    <label>OpenAI API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." />
+    <div class="hint">Stored in Chrome sync storage (your Google profile). For public publishing, use a backend instead of shipping keys.</div>
+
+    <div class="row">
+      <div>
+        <label>Model</label>
+        <input id="model" type="text" value="gpt-4.1-mini" />
+        <div class="hint">Must support vision via Responses API.</div>
+      </div>
+      <div>
+        <label>Image detail</label>
+        <select id="detail">
+          <option value="auto">auto</option>
+          <option value="low">low (cheaper)</option>
+          <option value="high">high (more detail)</option>
+        </select>
+        <div class="hint"><code>detail</code> controls image token usage.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Max alt characters</label>
+        <input id="maxAltChars" type="number" min="40" max="200" value="125" />
+        <div class="hint">Typical best practice is ~120–125 chars.</div>
+      </div>
+      <div>
+        <label>Auto speak results</label>
+        <select id="autoSpeak">
+          <option value="false">false</option>
+          <option value="true">true</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="save">Save</button>
+    <span id="status"></span>
+
+    <script src="options.js"></script>
+  </body>
+</html>
